@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Stillwater — City walk</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <div id="hud" hidden>
+      <header>
+        <div class="identity">
+          <svg viewBox="0 0 36 32">
+            <path
+              d="M2 11q8-9 16-3t16-3M2 19q8-9 16-3t16-3M2 27q8-9 16-3t16-3"
+            /></svg
+          >Stillwater
+        </div>
+        <div class="tools glass">
+          <span id="clock"></span><i></i>
+          <button id="photo" title="Photo mode (P)" aria-label="Photo mode">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 6.5h4L9 4h6l2 2.5h4v14H3Z" />
+              <circle cx="12" cy="13" r="4" />
+            </svg>
+          </button>
+          <button
+            id="settings"
+            title="City settings (Tab)"
+            aria-label="City settings"
+            aria-expanded="false"
+          >
+            <svg viewBox="0 0 24 24">
+              <path d="M3 7h4m4 0h10M3 17h10m4 0h4" />
+              <circle cx="9" cy="7" r="2.2" />
+              <circle cx="15" cy="17" r="2.2" />
+            </svg>
+          </button>
+        </div>
+      </header>
+      <section class="glass" id="panel" hidden aria-label="Walk settings">
+        <div class="mast">
+          <span>STILLWATER</span><small id="fps"></small
+          ><button id="close" aria-label="Close settings">×</button>
+        </div>
+        <h2 id="title">Camera &amp; light</h2>
+        <nav>
+          <button id="viewTab" aria-pressed="true">Camera</button
+          ><button id="cityTab" aria-pressed="false">City &amp; weather</button>
+        </nav>
+        <div class="pane">
+          <div id="view">
+            <label
+              >Exposure <output id="evText">0 EV</output
+              ><input type="range" id="ev" min="-2" max="2" value="0" step=".1"
+            /></label>
+            <label
+              >Bodycam lens<input
+                type="range"
+                id="lens"
+                min="0"
+                max="100"
+                value="32"
+            /></label>
+            <label
+              >Body movement<input
+                type="range"
+                id="bob"
+                min="0"
+                max="100"
+                value="67"
+            /></label>
+            <label>
+              Head turn delay <output id="turnDelayText">60 ms</output>
+              <input
+                type="range"
+                id="turnDelay"
+                min="0"
+                max="180"
+                step="5"
+                value="60"
+                aria-label="Head turn delay"
+              />
+            </label>
+            <label
+              >Field of view <output id="angle">65°</output
+              ><input type="range" min="45" max="95" id="fov" value="65"
+            /></label>
+            <label
+              >Quality<select id="quality">
+                <option>Low</option>
+                <option selected>Medium</option>
+                <option>High</option>
+                <option>Native</option>
+              </select></label
+            >
+            <div class="still">
+              <button id="still">
+                <svg viewBox="0 0 24 24">
+                  <path d="M3 6.5h4L9 4h6l2 2.5h4v14H3Z" />
+                  <circle cx="12" cy="13" r="4" /></svg
+                >Save still</button
+              ><output id="pixels"></output>
+            </div>
+            <label
+              >Sharpness<input
+                type="range"
+                id="sharp"
+                min="0"
+                max="100"
+                value="27"
+            /></label>
+            <label
+              >Depth of field<input
+                type="checkbox"
+                id="dof"
+                checked
+                aria-controls="focusRow"
+            /></label>
+            <label id="focusRow" class="subcontrol"
+              >Focus distance <output id="focusText">Auto</output>
+              <input
+                type="range"
+                id="distance"
+                min="0"
+                max="100"
+                value="0"
+                aria-label="Focus distance"
+                aria-valuetext="Auto"
+              />
+            </label>
+            <label
+              >Motion blur<input
+                type="checkbox"
+                id="motion"
+                aria-controls="blurRow"
+            /></label>
+            <label id="blurRow" class="subcontrol" hidden
+              >Blur strength <output id="blurText">50%</output>
+              <input
+                type="range"
+                id="blur"
+                min="1"
+                max="100"
+                value="50"
+                aria-label="Blur strength"
+              />
+            </label>
+            <label
+              >Wet lens<input type="checkbox" id="wetLens" checked
+            /></label>
+            <label>Flashlight<input type="checkbox" id="torch" /></label>
+            <label
+              >Bounced light<input type="checkbox" id="bounce" checked
+            /></label>
+            <label
+              >Light shafts<input type="checkbox" id="shafts" checked
+            /></label>
+            <label
+              >Reflections<input type="checkbox" id="reflect" checked
+            /></label>
+            <label>Sound<input type="checkbox" id="sound" checked /></label>
+            <label class="subcontrol"
+              >Music volume <output id="musicText">40%</output>
+              <input
+                id="music"
+                type="range"
+                min="0"
+                max="100"
+                value="40"
+                aria-label="Music volume"
+              />
+            </label>
+            <label>HDR output<input type="checkbox" id="hdr" /></label>
+            <output id="format"></output>
+          </div>
+          <div id="city" hidden>
+            <form>
+              <label for="seed">City seed</label>
+              <div class="pair">
+                <input id="seed" maxlength="36" value="14" required /><button
+                  class="accent"
+                >
+                  New city
+                </button>
+              </div>
+            </form>
+            <label
+              >Time <output id="hourText"></output
+              ><input
+                id="hour"
+                type="range"
+                min="0"
+                max="23.75"
+                step=".25"
+                value="9"
+            /></label>
+            <label
+              >Weather<select id="weather">
+                <option value="clear">Clear</option>
+                <option value="overcast">Overcast</option>
+                <option value="rain">Rain</option>
+              </select></label
+            >
+            <p>
+              Enter a seed to revisit a district. Leave it unchanged to generate
+              a new one.
+            </p>
+          </div>
+          <p>
+            WASD to walk · Mouse or arrows to look<br />Shift to hurry · C to
+            crouch · Space to jump<br />F for flashlight · G for bounced
+            light<br />Shift + F for full screen · P for photo mode<br />Enter
+            to save a photo · Esc to pause
+          </p>
+        </div>
+        <div class="actions">
+          <button id="restart">Start over</button
+          ><button id="resume">Resume</button>
+        </div>
+      </section>
+      <footer class="glass">
+        <button class="accent" id="walk">Start walking <span>↗</span></button>
+        <div><b>WASD</b> Move</div>
+        <div><b>Shift</b> Sprint</div>
+        <div><b>Space</b> Jump</div>
+      </footer>
+    </div>
+    <div id="loading">
+      <h1>Stillwater</h1>
+      <progress max="100" value="2"></progress>
+      <div id="status">Preparing WebGPU</div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
